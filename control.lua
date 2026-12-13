@@ -43,6 +43,7 @@ local CATEGORIES = {
   { id = "machines",         label = {"janitor-category.machines"}      },
   { id = "train_cargo",      label = {"janitor-category.train_cargo"}   },
   { id = "fluids",           label = {"janitor-category.fluids"}        },
+  { id = "heat",             label = {"janitor-category.heat"}          },
   { id = "roboports",        label = {"janitor-category.roboports"}       },
   { id = "robots",           label = {"janitor-category.robots"}          },
   { id = "player_inventory", label = {"janitor-category.player_inventory"} },
@@ -226,6 +227,17 @@ local function clear_fluids(entity)
   entity.clear_fluid_inside()
 end
 
+-- Heat lives in reactors (incl. heating towers), heat pipes, heat interfaces
+-- and anything with a heat energy source (heat exchangers). LuaEntity.temperature
+-- is nil for everything else and writable for these. Reset to the prototype's
+-- minimum temperature (15 by default).
+local function clear_heat(entity)
+  if entity.temperature == nil then return end
+  local proto = entity.prototype
+  local buffer = proto.heat_buffer_prototype or proto.heat_energy_source_prototype
+  entity.temperature = (buffer and buffer.min_temperature) or 15
+end
+
 local function wipe_entity(entity, cfg)
   if not entity.valid then return end
   if entity.name == "janitor-safe-chest" then return end
@@ -262,6 +274,11 @@ local function wipe_entity(entity, cfg)
   -- fluids are orthogonal: apply to anything with fluidboxes
   if cfg.categories.fluids and t ~= "locomotive" and entity.valid then
     clear_fluids(entity)
+  end
+
+  -- heat is orthogonal too: applies to anything with a heat buffer
+  if cfg.categories.heat and entity.valid then
+    clear_heat(entity)
   end
 end
 

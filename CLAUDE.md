@@ -30,6 +30,7 @@ Factorio 2.1 mod. Press Ctrl+J, configure what to wipe, press Wipe.
 | Roboports | `clear_inventories` (removes stored robots + repair packs) |
 | Robots in flight | `entity.destroy()` |
 | Fluids | `entity.clear_fluid_inside()` on every entity, clears connected fluid segments too (orthogonal to other categories) |
+| Heat | `entity.temperature` reset to prototype min (`heat_buffer_prototype` / `heat_energy_source_prototype`, fallback 15) on every entity with heat — reactors, heating towers, heat pipes, heat exchangers, heat interfaces (orthogonal to other categories) |
 | Player inventory | `clear_inventories` skipping armor, guns, ammo slots |
 
 Locomotive fuel is never cleared regardless of settings.
