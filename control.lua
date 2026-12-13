@@ -230,12 +230,12 @@ end
 -- Heat lives in reactors (incl. heating towers), heat pipes, heat interfaces
 -- and anything with a heat energy source (heat exchangers). LuaEntity.temperature
 -- is nil for everything else and writable for these. Reset to the prototype's
--- minimum temperature (15 by default).
+-- default (initial) temperature, 15 for vanilla.
 local function clear_heat(entity)
   if entity.temperature == nil then return end
   local proto = entity.prototype
   local buffer = proto.heat_buffer_prototype or proto.heat_energy_source_prototype
-  entity.temperature = (buffer and buffer.min_temperature) or 15
+  entity.temperature = (buffer and buffer.default_temperature) or 15
 end
 
 local function wipe_entity(entity, cfg)
